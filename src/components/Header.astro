@@ -14,23 +14,23 @@ const items = [
 ];
 const isActive = (href: string) => currentPath === href || (href !== '/' && currentPath.startsWith(href));
 ---
-<header class="smart-header z-40" data-at-top="true" data-scrolled="false">
-  <div class="container-x">
-    <div id="header-inner" class="flex items-center justify-between gap-3 sm:gap-6 py-4 sm:py-5">
+<header class="smart-header" data-at-top="true" data-scrolled="false">
+  <div class="header-bar px-3 sm:px-5 pt-3 sm:pt-4 pb-1">
+    <div id="header-pill" class="header-pill mx-auto flex items-center justify-between gap-2 sm:gap-4 pl-4 sm:pl-5 pr-1.5 sm:pr-2 py-1.5 sm:py-2" style="max-width: 1120px;">
       <Logo size="md" />
 
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Hoofdmenu">
+      <nav class="hidden lg:flex items-center gap-0.5" aria-label="Hoofdmenu">
         {items.map((i) => (
           <a href={i.href} class="nav-link" data-active={isActive(i.href) ? 'true' : 'false'}>{i.label}</a>
         ))}
       </nav>
 
-      <div class="flex items-center gap-1 sm:gap-2">
+      <div class="flex items-center gap-1 sm:gap-1.5">
         <a href="/contact" class="btn btn-primary btn-sm hidden sm:inline-flex">
           Afspraak maken
         </a>
-        <button id="menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 text-[color:var(--color-ink)]" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <Icon name="menu" size={22} />
+        <button id="menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 text-[color:var(--color-ink)] rounded-full hover:bg-[color:var(--color-cream)] transition-colors" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <Icon name="menu" size={20} />
         </button>
       </div>
     </div>

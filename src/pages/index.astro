@@ -2,68 +2,104 @@
 import Layout from '../layouts/Layout.astro';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
-
-const points = [
-  {
-    title: 'Het is een demo',
-    body: 'Alle foto’s, prijzen en teksten zijn voorbeelden. Niets is definitief, het draait om de richting, niet de uitvoering.',
-  },
-  {
-    title: 'Kijk naar het gevoel',
-    body: 'Past de sfeer, de typografie, de structuur bij hoe u zelf naar Njoy kijkt? Daar zijn we het meest in geïnteresseerd.',
-  },
-  {
-    title: 'Details komen later',
-    body: 'Spelfouten, kleine puntjes, een verkeerd geknipte foto, schrijf het op, maar laat het u nu niet ophouden. Dat fixen we sowieso.',
-  },
-];
 ---
 <Layout title="Welkom" description="Demo voorstel voor een nieuwe Njoy Extensions website." bare>
-  <div class="min-h-[100dvh] bg-mesh-warm relative overflow-hidden flex flex-col">
-    <!-- decorative serif word -->
-    <span aria-hidden="true" class="hidden md:block absolute -right-12 sm:-right-10 -bottom-16 serif-italic text-[180px] sm:text-[240px] lg:text-[320px] leading-none text-[color:var(--color-honey)]/10 pointer-events-none select-none">welkom</span>
-
-    <header class="container-x pt-7 sm:pt-9">
+  <div class="min-h-[100dvh] bg-bone relative flex flex-col">
+    <!-- Top bar -->
+    <header class="container-x pt-6 sm:pt-8 flex items-center justify-between gap-4 z-10">
       <Logo size="md" href={null} />
+      <span class="hidden sm:inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-ink-mute)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[color:var(--color-honey-deep)] live-dot"></span>
+        Concept voorstel
+      </span>
     </header>
 
-    <main class="flex-1 container-x py-12 sm:py-16 flex items-center">
-      <div class="w-full max-w-4xl">
-        <span class="eyebrow" data-reveal>Demo voorstel · 2026</span>
-        <h1 class="display-xl mt-6 text-balance" data-reveal data-reveal-delay="100">
-          Een eerste blik op<br/>
-          <span class="serif-italic text-[color:var(--color-honey-deep)]">een nieuwe Njoy.</span>
-        </h1>
-        <p class="mt-7 sm:mt-8 text-[17px] sm:text-lg leading-relaxed text-[color:var(--color-ink-soft)] max-w-[58ch] text-pretty" data-reveal data-reveal-delay="200">
-          Hartelijk welkom. U staat op het punt een conceptvoorstel te bekijken voor een nieuwe Njoy Extensions website. Een paar dingen om in het achterhoofd te houden voordat u verder klikt:
-        </p>
+    <!-- Split hero -->
+    <main class="flex-1 grid lg:grid-cols-12 items-stretch">
+      <!-- Left: content -->
+      <div class="lg:col-span-7 flex items-center container-x py-12 sm:py-16 lg:py-20 order-2 lg:order-1">
+        <div class="w-full max-w-2xl">
+          <span class="eyebrow">Voorstel · 2026 · Editie 01</span>
+          <h1 class="display-xl mt-6 text-balance">
+            Een eerste blik op<br/>
+            <span class="serif-italic text-[color:var(--color-honey-deep)]">een nieuwe Njoy.</span>
+          </h1>
+          <p class="mt-7 sm:mt-8 text-[17px] sm:text-lg leading-relaxed text-[color:var(--color-ink-soft)] max-w-[54ch] text-pretty">
+            U staat op het punt een conceptvoorstel te bekijken. Geen finale website, maar een richtinggevend ontwerp. Niets is definitief, alles is bespreekbaar.
+          </p>
 
-        <ol class="mt-10 grid sm:grid-cols-3 gap-5 sm:gap-6" data-reveal data-reveal-delay="300">
-          {points.map((p, i) => (
-            <li class="bg-white/70 backdrop-blur-sm border border-[color:var(--color-line)] p-5 sm:p-6">
-              <p class="serif-italic text-3xl text-[color:var(--color-honey-deep)]/55 leading-none">{String(i + 1).padStart(2, '0')}</p>
-              <p class="serif text-xl font-medium mt-4 text-[color:var(--color-ink)]">{p.title}</p>
-              <p class="mt-2 text-[14px] leading-relaxed text-[color:var(--color-ink-soft)]">{p.body}</p>
-            </li>
-          ))}
-        </ol>
+          <div class="mt-10 flex flex-wrap items-center gap-3">
+            <a href="/home" class="btn btn-primary btn-lg group">
+              Bekijk de demo
+              <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href="https://wa.me/31612345678" class="btn btn-ghost btn-lg">
+              <Icon name="whatsapp" size={16} />
+              Vragen? App mij
+            </a>
+          </div>
 
-        <div class="mt-10 sm:mt-12 flex flex-wrap items-center gap-3" data-reveal data-reveal-delay="400">
-          <a href="/home" class="btn btn-primary btn-lg">
-            Bekijk de demo
-            <Icon name="arrow-right" size={16} />
-          </a>
-          <a href="https://wa.me/31612345678" class="btn btn-ghost btn-lg">
-            <Icon name="whatsapp" size={16} />
-            App mij met vragen
-          </a>
+          <div class="mt-14 sm:mt-16 grid sm:grid-cols-3 gap-x-6 gap-y-5 max-w-2xl pt-8 border-t border-[color:var(--color-line)]">
+            <div class="flex items-start gap-3">
+              <span class="serif-italic text-2xl text-[color:var(--color-honey-deep)]/45 leading-none flex-shrink-0">01</span>
+              <p class="text-[13px] leading-snug text-[color:var(--color-ink-soft)]">Foto&apos;s, prijzen en teksten zijn invul-voorbeelden.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="serif-italic text-2xl text-[color:var(--color-honey-deep)]/45 leading-none flex-shrink-0">02</span>
+              <p class="text-[13px] leading-snug text-[color:var(--color-ink-soft)]">Het draait om sfeer, stijl en structuur.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="serif-italic text-2xl text-[color:var(--color-honey-deep)]/45 leading-none flex-shrink-0">03</span>
+              <p class="text-[13px] leading-snug text-[color:var(--color-ink-soft)]">Spelfouten en details fixen we sowieso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: image -->
+      <div class="lg:col-span-5 relative order-1 lg:order-2 min-h-[280px] sm:min-h-[360px] lg:min-h-0 overflow-hidden">
+        <img
+          src="/img/portrait-beach-waves.webp"
+          alt=""
+          class="absolute inset-0 w-full h-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <!-- soft gradient fade into bone on small viewports + left fade on desktop -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[color:var(--color-bone)]/85 via-[color:var(--color-bone)]/0 to-transparent lg:hidden"></div>
+        <div class="absolute inset-0 hidden lg:block bg-gradient-to-r from-[color:var(--color-bone)] via-[color:var(--color-bone)]/0 to-transparent" style="background-image: linear-gradient(to right, var(--color-bone) 0%, rgba(250,246,239,0) 22%, rgba(250,246,239,0) 100%);"></div>
+
+        <!-- Floating quality mark on image -->
+        <div class="absolute hidden md:flex bottom-6 right-6 lg:bottom-8 lg:right-8 items-center gap-2.5 bg-white/85 backdrop-blur-md border border-[color:var(--color-line)] py-2.5 px-4 rounded-full shadow-[0_18px_36px_-14px_rgba(42,31,24,0.18)]">
+          <span class="inline-flex w-7 h-7 rounded-full bg-[color:var(--color-honey)] text-[color:var(--color-sable)] items-center justify-center flex-shrink-0">
+            <Icon name="sparkle" size={13} strokeWidth={2} />
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-ink)] pr-1">Editie 2026</span>
         </div>
       </div>
     </main>
 
-    <footer class="container-x py-7 sm:py-9 text-[12px] sm:text-[13px] text-[color:var(--color-ink-mute)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 border-t border-[color:var(--color-line)] mt-8">
-      <p>Vrijblijvend voorstel · niet voor distributie</p>
-      <p>Vragen? <a href="mailto:hello@example.nl" class="ulink">hello@example.nl</a></p>
+    <!-- Footer -->
+    <footer class="container-x pb-6 sm:pb-8 pt-5 text-[12px] sm:text-[13px] text-[color:var(--color-ink-mute)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 border-t border-[color:var(--color-line)] mt-6 sm:mt-8 order-3">
+      <p>Vrijblijvend conceptvoorstel · niet voor distributie</p>
+      <p class="flex items-center gap-3">
+        <a href="mailto:hello@example.nl" class="ulink">hello@example.nl</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://wa.me/31612345678" class="ulink">WhatsApp</a>
+      </p>
     </footer>
   </div>
 </Layout>
+
+<style>
+  @keyframes live-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+  .live-dot {
+    animation: live-dot 1.8s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot { animation: none; }
+  }
+</style>
