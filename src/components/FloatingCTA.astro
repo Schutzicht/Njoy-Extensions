@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+---
+<a
+  href="https://wa.me/31612345678"
+  target="_blank"
+  rel="noopener"
+  class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 pl-4 pr-5 py-3 rounded-full bg-[color:var(--color-ink)] text-[color:var(--color-bone)] shadow-[0_18px_36px_-12px_rgba(26,20,16,0.45)] hover:bg-[color:var(--color-honey-deep)] transition-all hover:-translate-y-0.5"
+  aria-label="WhatsApp ons direct"
+>
+  <span class="inline-flex w-7 h-7 rounded-full bg-[color:var(--color-honey)] text-[color:var(--color-sable)] items-center justify-center">
+    <Icon name="whatsapp" size={15} strokeWidth={2} />
+  </span>
+  <span class="text-[13px] font-medium tracking-[0.04em] hidden sm:inline">Stuur een bericht</span>
+</a>

@@ -1,0 +1,54 @@
+---
+const steps = [
+  {
+    n: '01',
+    title: 'Consult',
+    body: 'Gratis kennismaking van 30 minuten. We bekijken uw haar, bespreken wensen en adviseren u eerlijk.',
+    time: '30 min',
+  },
+  {
+    n: '02',
+    title: 'Kleurmatch',
+    body: 'We zoeken de tonen, lengte en dichtheid uit die perfect bij uw haar passen. U gaat naar huis met een offerte.',
+    time: '15 min',
+  },
+  {
+    n: '03',
+    title: 'Plaatsing',
+    body: 'Tijdens uw afspraak plaatsen we de lokjes met de gekozen techniek. Inclusief nakleuren en passend knippen.',
+    time: '2-5 uur',
+  },
+  {
+    n: '04',
+    title: 'Aftercare',
+    body: 'U ontvangt een verzorgings-set en helder onderhoudsschema. We bellen na, en zien u terug voor controle.',
+    time: 'Lifetime',
+  },
+];
+---
+<section class="bg-bone">
+  <div class="container-x py-24 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto mb-16" data-reveal>
+      <span class="eyebrow eyebrow-center">Hoe het werkt</span>
+      <h2 class="display-lg mt-5 text-balance">
+        Van vraag <span class="serif-italic">naar haar.</span>
+      </h2>
+      <p class="mt-5 text-[16px] text-[color:var(--color-ink-soft)]">
+        Vier overzichtelijke stappen. Geen verkooppraat, wel duidelijkheid over wat u krijgt en wanneer.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-[color:var(--color-line)] border border-[color:var(--color-line)]">
+      {steps.map((s, i) => (
+        <div class="bg-[color:var(--color-bone)] p-8 lg:p-10 flex flex-col gap-4 min-h-[260px]" data-reveal data-reveal-delay={((i + 1) % 4) * 100}>
+          <div class="flex items-center justify-between">
+            <span class="serif-italic text-5xl text-[color:var(--color-honey-deep)]/35 leading-none">{s.n}</span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)]">{s.time}</span>
+          </div>
+          <h3 class="display-sm">{s.title}</h3>
+          <p class="text-[15px] leading-relaxed text-[color:var(--color-ink-soft)]">{s.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

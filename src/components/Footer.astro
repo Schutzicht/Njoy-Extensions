@@ -1,0 +1,79 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+---
+<footer class="bg-sable mt-20">
+  <div class="container-x py-20">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8">
+      <div class="lg:col-span-5">
+        <Logo variant="light" size="lg" />
+        <p class="mt-6 text-[15px] leading-relaxed text-[color:var(--color-honey-soft)] max-w-md">
+          Specialist in premium hairextensions, hair toppers en haarverlenging. Met liefde geplaatst door specialisten met ruim 13 jaar ervaring. Russisch Remy haar, ethisch ingekocht.
+        </p>
+        <div class="mt-8 flex items-center gap-3">
+          <a href="https://instagram.com" aria-label="Instagram" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-white/15 hover:bg-[color:var(--color-honey)] hover:text-[color:var(--color-sable)] hover:border-[color:var(--color-honey)] transition-all">
+            <Icon name="instagram" size={16} />
+          </a>
+          <a href="https://facebook.com" aria-label="Facebook" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-white/15 hover:bg-[color:var(--color-honey)] hover:text-[color:var(--color-sable)] hover:border-[color:var(--color-honey)] transition-all">
+            <Icon name="facebook" size={16} />
+          </a>
+          <a href="https://tiktok.com" aria-label="TikTok" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-white/15 hover:bg-[color:var(--color-honey)] hover:text-[color:var(--color-sable)] hover:border-[color:var(--color-honey)] transition-all">
+            <Icon name="tiktok" size={16} />
+          </a>
+          <a href="https://wa.me/31612345678" aria-label="WhatsApp" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-white/15 hover:bg-[color:var(--color-honey)] hover:text-[color:var(--color-sable)] hover:border-[color:var(--color-honey)] transition-all">
+            <Icon name="whatsapp" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-honey-soft)] mb-5 font-medium">Behandelingen</p>
+        <ul class="space-y-3 text-[15px] text-[color:var(--color-bone)]/85">
+          <li><a href="/behandelingen#tape" class="hover:text-[color:var(--color-honey)] transition-colors">Tape extensions</a></li>
+          <li><a href="/behandelingen#microring" class="hover:text-[color:var(--color-honey)] transition-colors">Micro ring</a></li>
+          <li><a href="/behandelingen#weave" class="hover:text-[color:var(--color-honey)] transition-colors">Weave / inweave</a></li>
+          <li><a href="/behandelingen#toppers" class="hover:text-[color:var(--color-honey)] transition-colors">Hair toppers</a></li>
+          <li><a href="/behandelingen#kleur" class="hover:text-[color:var(--color-honey)] transition-colors">Kleurbehandeling</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-honey-soft)] mb-5 font-medium">Salon</p>
+        <ul class="space-y-3 text-[15px] text-[color:var(--color-bone)]/85">
+          <li><a href="/over-ons" class="hover:text-[color:var(--color-honey)] transition-colors">Over ons</a></li>
+          <li><a href="/galerij" class="hover:text-[color:var(--color-honey)] transition-colors">Galerij</a></li>
+          <li><a href="/prijzen" class="hover:text-[color:var(--color-honey)] transition-colors">Prijzen</a></li>
+          <li><a href="/contact" class="hover:text-[color:var(--color-honey)] transition-colors">Contact</a></li>
+          <li><a href="/contact#consult" class="hover:text-[color:var(--color-honey)] transition-colors">Gratis consult</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-honey-soft)] mb-5 font-medium">Bezoek de salon</p>
+        <address class="not-italic text-[15px] text-[color:var(--color-bone)]/85 leading-relaxed">
+          Njoy Extensions Salon<br/>
+          Keizersgracht 412<br/>
+          1016 GC Amsterdam<br/>
+        </address>
+        <div class="mt-5 space-y-2 text-[14px] text-[color:var(--color-bone)]/85">
+          <p class="flex items-center gap-2"><Icon name="phone" size={14} /> +31 6 12 34 56 78</p>
+          <p class="flex items-center gap-2"><Icon name="mail" size={14} /> hello@njoyextensions.nl</p>
+        </div>
+        <div class="mt-5 text-[13px] text-[color:var(--color-bone)]/65 leading-relaxed">
+          Di t/m Vr · 09:30-18:00<br/>
+          Za · 09:00-17:00<br/>
+          Zo · gesloten
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-[color:var(--color-bone)]/60">
+      <p>© {new Date().getFullYear()} Njoy Extensions. Alle rechten voorbehouden.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-[color:var(--color-honey)] transition-colors">Algemene voorwaarden</a>
+        <a href="#" class="hover:text-[color:var(--color-honey)] transition-colors">Privacy</a>
+        <a href="#" class="hover:text-[color:var(--color-honey)] transition-colors">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>

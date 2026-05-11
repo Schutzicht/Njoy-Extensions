@@ -1,0 +1,44 @@
+---
+import Icon from '../components/Icon.astro';
+import { services } from '../data/site';
+---
+<section class="bg-cream">
+  <div class="container-x py-24 sm:py-28">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-5" data-reveal>
+        <span class="eyebrow">Prijzen</span>
+        <h2 class="display-lg mt-5 text-balance">
+          Eerlijk, helder<br/>
+          <span class="serif-italic">en zonder verrassingen.</span>
+        </h2>
+        <p class="mt-6 text-[16px] leading-relaxed text-[color:var(--color-ink-soft)] max-w-[44ch]">
+          Onze prijzen omvatten plaatsing, nakleuren en de finale knipbeurt. Het haar zelf brengen we apart in rekening op basis van benodigde hoeveelheid en lengte.
+        </p>
+        <a href="/prijzen" class="btn btn-primary mt-8">
+          Volledige prijslijst
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal data-reveal-delay="200">
+        <div class="bg-white border border-[color:var(--color-line)]">
+          {services.map((s, i) => (
+            <div class={`flex items-center justify-between gap-4 p-5 sm:p-6 ${i !== services.length - 1 ? 'border-b border-[color:var(--color-line-soft)]' : ''}`}>
+              <div class="flex-1 min-w-0">
+                <h3 class="serif text-xl sm:text-2xl font-medium text-[color:var(--color-ink)]">{s.name}</h3>
+                <p class="text-[13px] text-[color:var(--color-ink-mute)] mt-1">{s.duration} · houdbaarheid {s.lifespan}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)]">Vanaf</p>
+                <p class="serif text-2xl sm:text-3xl text-[color:var(--color-ink)]">{s.from}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="mt-4 text-[13px] text-[color:var(--color-ink-mute)]">
+          Alle prijzen incl. BTW. Definitieve prijs wordt vastgesteld tijdens uw gratis consult.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

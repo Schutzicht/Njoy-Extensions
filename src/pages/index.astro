@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+
+const points = [
+  {
+    title: 'Het is een demo',
+    body: 'Alle foto’s, prijzen en teksten zijn voorbeelden. Niets is definitief, het draait om de richting, niet de uitvoering.',
+  },
+  {
+    title: 'Kijk naar het gevoel',
+    body: 'Past de sfeer, de typografie, de structuur bij hoe u zelf naar Njoy kijkt? Daar zijn we het meest in geïnteresseerd.',
+  },
+  {
+    title: 'Details komen later',
+    body: 'Spelfouten, kleine puntjes, een verkeerd geknipte foto, schrijf het op, maar laat het u nu niet ophouden. Dat fixen we sowieso.',
+  },
+];
+---
+<Layout title="Welkom" description="Demo voorstel voor een nieuwe Njoy Extensions website." bare>
+  <div class="min-h-[100dvh] bg-mesh-warm relative overflow-hidden flex flex-col">
+    <!-- decorative serif word -->
+    <span aria-hidden="true" class="hidden md:block absolute -right-12 sm:-right-10 -bottom-16 serif-italic text-[180px] sm:text-[240px] lg:text-[320px] leading-none text-[color:var(--color-honey)]/10 pointer-events-none select-none">welkom</span>
+
+    <header class="container-x pt-7 sm:pt-9">
+      <Logo size="md" href={null} />
+    </header>
+
+    <main class="flex-1 container-x py-12 sm:py-16 flex items-center">
+      <div class="w-full max-w-4xl">
+        <span class="eyebrow" data-reveal>Demo voorstel · 2026</span>
+        <h1 class="display-xl mt-6 text-balance" data-reveal data-reveal-delay="100">
+          Een eerste blik op<br/>
+          <span class="serif-italic text-[color:var(--color-honey-deep)]">een nieuwe Njoy.</span>
+        </h1>
+        <p class="mt-7 sm:mt-8 text-[17px] sm:text-lg leading-relaxed text-[color:var(--color-ink-soft)] max-w-[58ch] text-pretty" data-reveal data-reveal-delay="200">
+          Hartelijk welkom. U staat op het punt een conceptvoorstel te bekijken voor een nieuwe Njoy Extensions website. Een paar dingen om in het achterhoofd te houden voordat u verder klikt:
+        </p>
+
+        <ol class="mt-10 grid sm:grid-cols-3 gap-5 sm:gap-6" data-reveal data-reveal-delay="300">
+          {points.map((p, i) => (
+            <li class="bg-white/70 backdrop-blur-sm border border-[color:var(--color-line)] p-5 sm:p-6">
+              <p class="serif-italic text-3xl text-[color:var(--color-honey-deep)]/55 leading-none">{String(i + 1).padStart(2, '0')}</p>
+              <p class="serif text-xl font-medium mt-4 text-[color:var(--color-ink)]">{p.title}</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-[color:var(--color-ink-soft)]">{p.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-10 sm:mt-12 flex flex-wrap items-center gap-3" data-reveal data-reveal-delay="400">
+          <a href="/home" class="btn btn-primary btn-lg">
+            Bekijk de demo
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="https://wa.me/31612345678" class="btn btn-ghost btn-lg">
+            <Icon name="whatsapp" size={16} />
+            App mij met vragen
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="container-x py-7 sm:py-9 text-[12px] sm:text-[13px] text-[color:var(--color-ink-mute)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 border-t border-[color:var(--color-line)] mt-8">
+      <p>Vrijblijvend voorstel · niet voor distributie</p>
+      <p>Vragen? <a href="mailto:hello@example.nl" class="ulink">hello@example.nl</a></p>
+    </footer>
+  </div>
+</Layout>

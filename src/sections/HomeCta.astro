@@ -1,0 +1,61 @@
+---
+import Icon from '../components/Icon.astro';
+---
+<section class="bg-mesh-dark relative overflow-hidden">
+  <div class="container-x py-24 sm:py-28 relative z-10">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7" data-reveal>
+        <span class="eyebrow eyebrow-light">Klaar voor uw transformatie?</span>
+        <h2 class="display-xl mt-5 text-[color:var(--color-bone)] text-balance">
+          Boek een<br/>
+          <span class="serif-italic text-[color:var(--color-honey)]">gratis consult.</span>
+        </h2>
+        <p class="mt-6 text-[17px] leading-relaxed text-[color:var(--color-bone)]/75 max-w-[44ch]">
+          Dertig minuten, geheel vrijblijvend. We bekijken uw haar, bespreken wensen en geven een eerlijke prijsindicatie. U gaat naar huis met een advies, niet met een verkooppraatje.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="/contact#consult" class="btn btn-lg" style="background: var(--color-honey); color: var(--color-sable);">
+            Plan mijn consult
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="https://wa.me/31612345678" class="btn btn-on-dark btn-lg">
+            <Icon name="whatsapp" size={16} />
+            WhatsApp ons
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-5 lg:pl-12 lg:border-l border-white/10" data-reveal data-reveal-delay="200">
+        <div class="space-y-5">
+          <div class="flex gap-4">
+            <span class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-[color:var(--color-honey)]/15 text-[color:var(--color-honey)] flex-shrink-0">
+              <Icon name="clock" size={18} />
+            </span>
+            <div>
+              <p class="serif text-lg font-medium text-[color:var(--color-bone)]">30 minuten</p>
+              <p class="text-[14px] text-[color:var(--color-bone)]/65">Geen verplichtingen, alleen advies</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-[color:var(--color-honey)]/15 text-[color:var(--color-honey)] flex-shrink-0">
+              <Icon name="tag" size={18} />
+            </span>
+            <div>
+              <p class="serif text-lg font-medium text-[color:var(--color-bone)]">€ 0,00</p>
+              <p class="text-[14px] text-[color:var(--color-bone)]/65">Volledig kosteloos</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-[color:var(--color-honey)]/15 text-[color:var(--color-honey)] flex-shrink-0">
+              <Icon name="pin" size={18} />
+            </span>
+            <div>
+              <p class="serif text-lg font-medium text-[color:var(--color-bone)]">Keizersgracht 412</p>
+              <p class="text-[14px] text-[color:var(--color-bone)]/65">Amsterdam centrum</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span aria-hidden="true" class="hidden lg:block absolute -left-10 -bottom-10 serif-italic text-[240px] leading-none text-[color:var(--color-honey)]/8 pointer-events-none select-none">consult</span>
+</section>

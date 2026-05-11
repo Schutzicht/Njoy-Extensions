@@ -1,0 +1,36 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  titleItalic?: string;
+  intro?: string;
+  image?: string;
+  variant?: 'cream' | 'sable';
+}
+const { eyebrow, title, titleItalic, intro, image, variant = 'cream' } = Astro.props;
+const isDark = variant === 'sable';
+const bgClass = isDark ? 'bg-mesh-dark' : 'bg-mesh-warm';
+const titleColor = isDark ? 'text-[color:var(--color-bone)]' : '';
+const introColor = isDark ? 'text-[color:var(--color-bone)]/75' : 'text-[color:var(--color-ink-soft)]';
+const eyebrowClass = isDark ? 'eyebrow eyebrow-light' : 'eyebrow';
+---
+<section class={`relative overflow-hidden ${bgClass}`}>
+  <div class="container-x py-20 sm:py-24 lg:py-28">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+      <div class={image ? 'lg:col-span-7' : 'lg:col-span-9'}>
+        <span class={eyebrowClass} data-reveal>{eyebrow}</span>
+        <h1 class={`display-xl mt-6 text-balance ${titleColor}`} data-reveal data-reveal-delay="100">
+          {title}{titleItalic && <><br/><span class="serif-italic text-[color:var(--color-honey-deep)]">{titleItalic}</span></>}
+        </h1>
+        {intro && (
+          <p class={`mt-6 text-[17px] leading-relaxed max-w-[52ch] ${introColor}`} data-reveal data-reveal-delay="200">{intro}</p>
+        )}
+      </div>
+      {image && (
+        <div class="lg:col-span-5 aspect-[4/5] img-frame overflow-hidden" data-reveal data-reveal-delay="200">
+          <img src={image} alt="" class="w-full h-full object-cover" loading="eager" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

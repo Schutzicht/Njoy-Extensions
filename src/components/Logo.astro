@@ -1,0 +1,21 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string | null;
+}
+const { variant = 'dark', size = 'md', href = '/home' } = Astro.props;
+const color = variant === 'light' ? 'var(--color-bone)' : 'var(--color-ink)';
+const accent = variant === 'light' ? 'var(--color-honey-soft)' : 'var(--color-honey-deep)';
+const sizes = {
+  sm: { ml: '0.875rem', sl: '0.5625rem' },
+  md: { ml: '1.125rem', sl: '0.625rem' },
+  lg: { ml: '1.5rem', sl: '0.75rem' },
+};
+const s = sizes[size];
+const Tag = href ? 'a' : 'span';
+---
+<Tag href={href ?? undefined} class="inline-flex items-center leading-none" aria-label="Njoy Extensions">
+  <span class="serif italic" style={`color:${color};font-size:${s.ml};font-weight:500;letter-spacing:-0.02em;`}>Njoy</span>
+  <span style={`color:${accent};font-size:${s.sl};font-weight:500;letter-spacing:0.32em;text-transform:uppercase;padding-left:0.625rem;border-left:1px solid currentColor;margin-left:0.625rem;`}>Extensions</span>
+</Tag>

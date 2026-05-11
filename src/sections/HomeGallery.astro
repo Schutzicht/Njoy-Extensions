@@ -1,0 +1,47 @@
+---
+import Icon from '../components/Icon.astro';
+import { gallery } from '../data/site';
+const preview = gallery.slice(0, 6);
+---
+<section class="bg-linen">
+  <div class="container-x py-24 sm:py-28">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div data-reveal>
+        <span class="eyebrow">Galerij</span>
+        <h2 class="display-lg mt-5 text-balance">
+          Echte klanten,<br/>
+          <span class="serif-italic">echt resultaat.</span>
+        </h2>
+      </div>
+      <a href="/galerij" class="btn btn-outline self-start md:self-end" data-reveal data-reveal-delay="200">
+        Volledige galerij
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-12 gap-3 sm:gap-4">
+      <a href="/galerij" class="col-span-12 sm:col-span-8 img-frame img-zoom aspect-[4/3] overflow-hidden relative group" data-reveal>
+        <img src={preview[0].src} alt={preview[0].alt} loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute left-5 bottom-5 badge backdrop-blur-sm bg-white/85">{preview[0].tag}</span>
+      </a>
+      <a href="/galerij" class="col-span-6 sm:col-span-4 img-frame img-zoom aspect-[3/4] overflow-hidden relative" data-reveal data-reveal-delay="100">
+        <img src={preview[1].src} alt={preview[1].alt} loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute left-4 bottom-4 badge backdrop-blur-sm bg-white/85">{preview[1].tag}</span>
+      </a>
+      <a href="/galerij" class="col-span-6 sm:col-span-4 img-frame img-zoom aspect-square overflow-hidden relative" data-reveal data-reveal-delay="200">
+        <img src={preview[2].src} alt={preview[2].alt} loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute left-4 bottom-4 badge backdrop-blur-sm bg-white/85">{preview[2].tag}</span>
+      </a>
+      <a href="/galerij" class="col-span-12 sm:col-span-4 img-frame img-zoom aspect-square overflow-hidden relative" data-reveal>
+        <img src={preview[3].src} alt={preview[3].alt} loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute left-4 bottom-4 badge backdrop-blur-sm bg-white/85">{preview[3].tag}</span>
+      </a>
+      <a href="/galerij" class="col-span-6 sm:col-span-2 img-frame img-zoom aspect-square overflow-hidden relative" data-reveal data-reveal-delay="100">
+        <img src={preview[4].src} alt={preview[4].alt} loading="lazy" class="w-full h-full object-cover" />
+      </a>
+      <a href="/galerij" class="col-span-6 sm:col-span-2 img-frame img-zoom aspect-square overflow-hidden relative" data-reveal data-reveal-delay="200">
+        <img src={preview[5].src} alt={preview[5].alt} loading="lazy" class="w-full h-full object-cover" />
+      </a>
+    </div>
+  </div>
+</section>

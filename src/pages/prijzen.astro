@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { services, faqs } from '../data/site';
+
+const hairPricing = [
+  { length: '40 cm',  weight: '100-150 gram', from: '€ 295' },
+  { length: '50 cm',  weight: '120-180 gram', from: '€ 395' },
+  { length: '60 cm',  weight: '150-220 gram', from: '€ 495' },
+  { length: '70 cm',  weight: '180-250 gram', from: '€ 595' },
+];
+
+const aftercare = [
+  { name: 'Cleansing shampoo (250 ml)',         price: '€ 28'  },
+  { name: 'Hydrating mask voor extensions',      price: '€ 32'  },
+  { name: 'Soft bristle borstel (handmade)',     price: '€ 45'  },
+  { name: 'Heat protect spray',                  price: '€ 24'  },
+  { name: 'Aftercare set, alles bovenstaande',  price: '€ 112', badge: 'Bestseller' },
+];
+---
+<Layout title="Prijzen" description="Volledige prijslijst voor extensies, hair toppers, kleurbehandelingen en aftercare.">
+  <PageHero
+    eyebrow="Prijzen"
+    title="Eerlijk, helder"
+    titleItalic="en zonder verrassingen."
+    intro="Onze prijzen omvatten plaatsing, nakleuren en de finale knipbeurt. Het haar zelf brengen we apart in rekening op basis van benodigde hoeveelheid en lengte. Geen verborgen kosten, tijdens uw consult ontvangt u een vaste offerte."
+  />
+
+  <!-- Behandelingen pricing -->
+  <section class="bg-bone">
+    <div class="container-x py-20">
+      <div class="flex items-end justify-between gap-6 mb-10" data-reveal>
+        <div>
+          <span class="eyebrow">Behandelingen</span>
+          <h2 class="display-md mt-4">Plaatsing &amp; service</h2>
+        </div>
+        <p class="text-[13px] text-[color:var(--color-ink-mute)] max-w-xs hidden sm:block">
+          Definitieve prijs wordt vastgesteld tijdens uw gratis consult.
+        </p>
+      </div>
+      <div class="bg-white border border-[color:var(--color-line)]" data-reveal data-reveal-delay="100">
+        {services.map((s, i) => (
+          <div class={`grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 p-5 sm:p-7 items-center ${i !== services.length - 1 ? 'border-b border-[color:var(--color-line-soft)]' : ''}`}>
+            <div class="sm:col-span-4">
+              <h3 class="serif text-2xl text-[color:var(--color-ink)]">{s.name}</h3>
+              <p class="serif-italic text-[15px] mt-1 text-[color:var(--color-honey-deep)]">{s.tagline}</p>
+            </div>
+            <div class="sm:col-span-3 text-[14px] text-[color:var(--color-ink-soft)]">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-[color:var(--color-ink-mute)] mb-1">Duur</p>
+              {s.duration}
+            </div>
+            <div class="sm:col-span-3 text-[14px] text-[color:var(--color-ink-soft)]">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-[color:var(--color-ink-mute)] mb-1">Houdbaarheid</p>
+              {s.lifespan}
+            </div>
+            <div class="sm:col-span-2 sm:text-right">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-[color:var(--color-ink-mute)]">Vanaf</p>
+              <p class="serif text-3xl text-[color:var(--color-honey-deep)] mt-1">{s.from}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Haar zelf pricing -->
+  <section class="bg-cream">
+    <div class="container-x py-20">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5 order-2 lg:order-1" data-reveal>
+          <span class="eyebrow">Het haar</span>
+          <h2 class="display-md mt-4 text-balance">Russisch Remy, per gram of per set.</h2>
+          <p class="mt-5 text-[16px] leading-relaxed text-[color:var(--color-ink-soft)] max-w-[42ch]">
+            Onze lokjes zijn 100% Slavisch donorhaar, ethisch ingekocht en met intacte cuticula. De prijs varieert met lengte en hoeveelheid, voor een natuurlijk resultaat adviseren we doorgaans tussen 100 en 200 gram per set.
+          </p>
+          <p class="mt-6 text-[13px] text-[color:var(--color-ink-mute)]">
+            Bij herplaatsing van uw bestaande set betaalt u alleen het service-tarief.
+          </p>
+        </div>
+        <div class="lg:col-span-7 order-1 lg:order-2 bg-white border border-[color:var(--color-line)]" data-reveal data-reveal-delay="200">
+          {hairPricing.map((p, i) => (
+            <div class={`flex items-center justify-between gap-4 p-5 sm:p-6 ${i !== hairPricing.length - 1 ? 'border-b border-[color:var(--color-line-soft)]' : ''}`}>
+              <div>
+                <p class="serif text-xl sm:text-2xl text-[color:var(--color-ink)]">{p.length}</p>
+                <p class="text-[13px] text-[color:var(--color-ink-mute)] mt-1">Indicatie {p.weight}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)]">Vanaf</p>
+                <p class="serif text-2xl sm:text-3xl text-[color:var(--color-ink)] mt-0.5">{p.from}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aftercare -->
+  <section class="bg-bone">
+    <div class="container-x py-20">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5" data-reveal>
+          <span class="eyebrow">Aftercare</span>
+          <h2 class="display-md mt-4">Producten die we zelf gebruiken.</h2>
+          <p class="mt-5 text-[16px] leading-relaxed text-[color:var(--color-ink-soft)] max-w-[42ch]">
+            We werken in de salon met Mr. Smith Australia en Zenz Therapy. De geselecteerde producten zijn ammoniakvrij, sulfaatvrij en houden uw set tot 40% langer mooi.
+          </p>
+          <div class="mt-8 aspect-[4/3] img-frame overflow-hidden max-w-md">
+            <img src="/img/products-mr-smith.webp" alt="Mr. Smith product flatlay" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div class="lg:col-span-7" data-reveal data-reveal-delay="200">
+          <div class="bg-white border border-[color:var(--color-line)]">
+            {aftercare.map((p, i) => (
+              <div class={`flex items-center justify-between gap-4 p-5 sm:p-6 ${i !== aftercare.length - 1 ? 'border-b border-[color:var(--color-line-soft)]' : ''}`}>
+                <div class="flex items-center gap-3 min-w-0">
+                  <h3 class="serif text-lg sm:text-xl text-[color:var(--color-ink)]">{p.name}</h3>
+                  {p.badge && <span class="badge">{p.badge}</span>}
+                </div>
+                <p class="serif text-xl sm:text-2xl text-[color:var(--color-honey-deep)] flex-shrink-0">{p.price}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-sable">
+    <div class="container-x py-20 text-center" data-reveal>
+      <span class="eyebrow eyebrow-light eyebrow-center">Geen verrassingen</span>
+      <h2 class="display-lg mt-5 text-[color:var(--color-bone)] text-balance max-w-3xl mx-auto">
+        Ontvang een <span class="serif-italic text-[color:var(--color-honey)]">vaste offerte</span> tijdens uw consult.
+      </h2>
+      <a href="/contact#consult" class="btn btn-lg mt-8" style="background: var(--color-honey); color: var(--color-sable);">
+        Boek een gratis consult
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </section>
+</Layout>

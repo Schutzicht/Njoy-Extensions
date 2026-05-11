@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+
+const team = [
+  {
+    name: 'Sasha Petrova',
+    role: 'Founder &amp; lead stylist',
+    bio: 'Dertien jaar in het vak. Specialist in micro ring en kleur. Studeerde in Moskou en Londen voor ze haar eigen salon opende.',
+    image: '/img/portrait-balayage.webp',
+  },
+  {
+    name: 'Mila van Dijk',
+    role: 'Senior extensionist',
+    bio: 'Tape en weave specialist. Bekend voor onzichtbare blondering en haar geduld met fijn haar.',
+    image: '/img/portrait-beach-waves.webp',
+  },
+  {
+    name: 'Yara Achterberg',
+    role: 'Color & topper specialist',
+    bio: 'Werkt uitsluitend met Zenz Therapy. Maakt elke topper op maat in onze studio.',
+    image: '/img/blond-curls-back.webp',
+  },
+];
+
+const values = [
+  { title: 'Eerlijk advies',     body: 'Soms is een topper veel slimmer dan extensions. We zeggen het u, ook als dat tegen onze omzet ingaat.' },
+  { title: 'Geen massa',         body: 'Max 8 klanten per dag. Iedere set is ons vakmanschap waard, niet onze tijd.' },
+  { title: 'Levenslang contact', body: 'Wast u uw haar verkeerd? We laten het zien. Krullen aanleren? We helpen. Voor onze klanten zijn we er.' },
+];
+---
+<Layout title="Over ons" description="Sinds 2012 dé salon voor premium extensions in Amsterdam. Ontmoet het team en ontdek waar we voor staan.">
+  <PageHero
+    eyebrow="Over Njoy"
+    title="Dertien jaar."
+    titleItalic="Eén obsessie."
+    intro="In 2012 opende Sasha de eerste Njoy salon op de Keizersgracht, met de stelling dat extensions geen verkooppraatje horen te zijn, maar een ambacht. Vandaag, vier teamleden en meer dan vierduizend klanten verder, geldt diezelfde belofte."
+    image="/img/portrait-balayage.webp"
+  />
+
+  <!-- Story -->
+  <section class="bg-bone">
+    <div class="container-x py-20 sm:py-24">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-32" data-reveal>
+          <span class="eyebrow">Ons verhaal</span>
+          <h2 class="display-lg mt-5 text-balance">
+            Begonnen met<br/>
+            <span class="serif-italic">een belofte.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-7 space-y-6 text-[17px] leading-relaxed text-[color:var(--color-ink-soft)]" data-reveal data-reveal-delay="200">
+          <p>
+            Sasha kwam in 2010 vanuit Moskou naar Amsterdam met één doel: een salon openen waar extensions worden behandeld als wat ze zijn, een eerlijk vakmanschap, geen verkooptruc. Ze zag te vaak vrouwen die met beschadigd haar of een uitgewassen blokkleur uit andere salons kwamen.
+          </p>
+          <p>
+            Twee jaar later opende zij de eerste Njoy salon. Vanaf dag één werkten we uitsluitend met Slavisch Remy haar, eerlijk ingekocht via een leverancier die wij persoonlijk kennen. Vanaf dag één zeiden we 'nee' tegen klanten voor wie extensions geen oplossing waren, en die principes zijn dertien jaar later nog precies hetzelfde.
+          </p>
+          <p>
+            Vandaag werken we met een vast team van vier specialisten. We doen maximaal acht klanten per dag. Geen ketenuitbreiding, geen franchise, geen quotum. Wel ruim 4.200 vrouwen die ons aanbevelen aan hun moeder, hun zus en hun beste vriendin.
+          </p>
+          <blockquote class="serif-italic text-2xl sm:text-3xl text-[color:var(--color-honey-deep)] py-2 pl-6 border-l-2 border-[color:var(--color-honey)]">
+            "We willen niet de grootste worden. We willen de salon zijn waar u terugkomt, en uw dochter ook."
+          </blockquote>
+          <p class="text-[14px] text-[color:var(--color-ink-mute)]">Sasha Petrova, founder</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="bg-cream">
+    <div class="container-x py-20 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-14" data-reveal>
+        <span class="eyebrow eyebrow-center">Wat ons drijft</span>
+        <h2 class="display-lg mt-5 text-balance">
+          Drie principes.<br/>
+          <span class="serif-italic">Nooit verhandeld.</span>
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+        {values.map((v, i) => (
+          <div class="card bg-white" data-reveal data-reveal-delay={(i + 1) * 100}>
+            <p class="serif-italic text-5xl text-[color:var(--color-honey-deep)]/35 leading-none">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="display-sm mt-6">{v.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-[color:var(--color-ink-soft)]">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="bg-bone">
+    <div class="container-x py-20 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-14" data-reveal>
+        <span class="eyebrow eyebrow-center">Het team</span>
+        <h2 class="display-lg mt-5 text-balance">
+          De handen achter<br/>
+          <span class="serif-italic">elke set.</span>
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+        {team.map((m, i) => (
+          <article data-reveal data-reveal-delay={(i + 1) * 100}>
+            <div class="aspect-[3/4] img-frame img-zoom overflow-hidden mb-5">
+              <img src={m.image} alt={m.name} loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <h3 class="serif text-2xl font-medium">{m.name}</h3>
+            <p class="serif-italic text-[15px] text-[color:var(--color-honey-deep)] mt-1" set:html={m.role}></p>
+            <p class="mt-3 text-[15px] leading-relaxed text-[color:var(--color-ink-soft)]">{m.bio}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-sable">
+    <div class="container-x py-20 text-center" data-reveal>
+      <span class="eyebrow eyebrow-light eyebrow-center">Wij ontmoeten u graag</span>
+      <h2 class="display-lg mt-5 text-[color:var(--color-bone)] text-balance max-w-2xl mx-auto">
+        Plan een <span class="serif-italic text-[color:var(--color-honey)]">vrijblijvend consult.</span>
+      </h2>
+      <a href="/contact#consult" class="btn btn-lg mt-8" style="background: var(--color-honey); color: var(--color-sable);">
+        Boek een gratis consult
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,127 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+interface Props { currentPath: string }
+const { currentPath } = Astro.props;
+
+const items = [
+  { label: 'Behandelingen', href: '/behandelingen' },
+  { label: 'Galerij', href: '/galerij' },
+  { label: 'Prijzen', href: '/prijzen' },
+  { label: 'Over ons', href: '/over-ons' },
+  { label: 'Contact', href: '/contact' },
+];
+const isActive = (href: string) => currentPath === href || (href !== '/' && currentPath.startsWith(href));
+---
+<header class="smart-header z-40" data-at-top="true" data-scrolled="false">
+  <div class="container-x">
+    <div id="header-inner" class="flex items-center justify-between gap-3 sm:gap-6 py-4 sm:py-5">
+      <Logo size="md" />
+
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Hoofdmenu">
+        {items.map((i) => (
+          <a href={i.href} class="nav-link" data-active={isActive(i.href) ? 'true' : 'false'}>{i.label}</a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-1 sm:gap-2">
+        <a href="/contact" class="btn btn-primary btn-sm hidden sm:inline-flex">
+          Afspraak maken
+        </a>
+        <button id="menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 text-[color:var(--color-ink)]" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <Icon name="menu" size={22} />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu drawer -->
+  <div id="mobile-menu" class="lg:hidden fixed inset-0 z-50 pointer-events-none" aria-hidden="true">
+    <div id="mobile-backdrop" class="absolute inset-0 bg-[color:var(--color-sable)]/45 opacity-0 transition-opacity duration-300"></div>
+    <div id="mobile-panel" class="absolute right-0 top-0 h-[100dvh] w-[min(92vw,360px)] bg-[color:var(--color-bone)] translate-x-full transition-transform duration-300 ease-out shadow-[-12px_0_36px_-12px_rgba(42,31,24,0.18)] flex flex-col">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[color:var(--color-line)] flex-shrink-0">
+        <Logo size="sm" href={null} />
+        <button id="menu-close" type="button" class="inline-flex items-center justify-center w-11 h-11 -mr-2 text-[color:var(--color-ink)]" aria-label="Sluit menu">
+          <Icon name="close" size={22} />
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto px-5 sm:px-6 py-6 flex flex-col gap-1" aria-label="Mobiel menu">
+        {items.map((i, idx) => (
+          <a
+            href={i.href}
+            data-active={isActive(i.href) ? 'true' : 'false'}
+            class="mobile-link group flex items-center justify-between py-3.5 border-b border-[color:var(--color-line-soft)]"
+          >
+            <span class="serif text-2xl font-medium text-[color:var(--color-ink)]">{i.label}</span>
+            <Icon name="arrow-up-right" size={16} class="text-[color:var(--color-honey-deep)] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+          </a>
+        ))}
+        <a href="/contact" class="btn btn-primary mt-7">Afspraak maken</a>
+
+        <div class="mt-auto pt-8 text-sm text-[color:var(--color-ink-soft)] space-y-1.5">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)] mb-2">Direct contact</p>
+          <a href="tel:+31612345678" class="block">+31 6 12 34 56 78</a>
+          <a href="mailto:hello@njoyextensions.nl" class="block">hello@njoyextensions.nl</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .mobile-link[data-active="true"] span {
+    color: var(--color-honey-deep);
+    font-style: italic;
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    const h = document.querySelector('.smart-header');
+    const update = () => {
+      const y = window.scrollY || window.pageYOffset;
+      h.dataset.atTop = y < 4 ? 'true' : 'false';
+      h.dataset.scrolled = y > 8 ? 'true' : 'false';
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+
+    const t = document.getElementById('menu-toggle');
+    const m = document.getElementById('mobile-menu');
+    const b = document.getElementById('mobile-backdrop');
+    const p = document.getElementById('mobile-panel');
+    const c = document.getElementById('menu-close');
+    let isOpen = false;
+    const open = () => {
+      if (!m || !b || !p || !t) return;
+      isOpen = true;
+      m.style.pointerEvents = 'auto';
+      m.setAttribute('aria-hidden', 'false');
+      b.style.opacity = '1';
+      p.style.transform = 'translateX(0)';
+      t.setAttribute('aria-expanded', 'true');
+      t.setAttribute('aria-label', 'Sluit menu');
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+      if (!m || !b || !p || !t) return;
+      isOpen = false;
+      m.style.pointerEvents = 'none';
+      m.setAttribute('aria-hidden', 'true');
+      b.style.opacity = '0';
+      p.style.transform = 'translateX(100%)';
+      t.setAttribute('aria-expanded', 'false');
+      t.setAttribute('aria-label', 'Open menu');
+      document.body.style.overflow = '';
+    };
+    if (t) t.addEventListener('click', () => (isOpen ? close() : open()));
+    if (c) c.addEventListener('click', close);
+    if (b) b.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    // close on resize to desktop
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onMq = () => { if (mq.matches) close(); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+  })();
+</script>

@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/site';
+---
+<Layout title="Behandelingen" description="Tape, Micro ring, Weave, Hair Toppers en Kleur, onze vijf specialisaties uitgelegd.">
+  <PageHero
+    eyebrow="Behandelingen"
+    title="Vijf disciplines."
+    titleItalic="Eén signatuur."
+    intro="Iedere techniek heeft zijn eigen kracht. We adviseren u oprecht welke het beste past, soms is een topper veel slimmer dan extensions, en soms maakt enkel een betere kleur al het verschil."
+  />
+
+  <section class="bg-bone">
+    <div class="container-x">
+      {services.map((s, i) => (
+        <article id={s.id} class={`py-20 sm:py-24 lg:py-28 ${i !== services.length - 1 ? 'border-b border-[color:var(--color-line)]' : ''}`}>
+          <div class={`grid lg:grid-cols-12 gap-10 lg:gap-16 items-center ${i % 2 === 1 ? 'lg:[&>div:first-child]:order-2' : ''}`}>
+            <div class="lg:col-span-6" data-reveal>
+              <div class="aspect-[4/5] img-frame img-zoom overflow-hidden">
+                <img src={s.image} alt={s.name} loading="lazy" class="w-full h-full object-cover" />
+              </div>
+            </div>
+            <div class="lg:col-span-6" data-reveal data-reveal-delay="200">
+              <span class="eyebrow">Behandeling {String(i + 1).padStart(2, '0')}</span>
+              <h2 class="display-lg mt-5 text-balance">{s.name}</h2>
+              <p class="serif-italic text-2xl mt-3 text-[color:var(--color-honey-deep)]">{s.tagline}</p>
+              <p class="mt-6 text-[16px] leading-relaxed text-[color:var(--color-ink-soft)] max-w-[52ch]">{s.description}</p>
+
+              <ul class="mt-8 space-y-3">
+                {s.bullets.map((b) => (
+                  <li class="flex items-start gap-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[color:var(--color-honey)]/15 text-[color:var(--color-honey-deep)] flex-shrink-0 mt-0.5">
+                      <Icon name="check" size={13} strokeWidth={2} />
+                    </span>
+                    <span class="text-[15px] text-[color:var(--color-ink)]">{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)]">Duur</p>
+                  <p class="serif text-lg text-[color:var(--color-ink)] mt-1">{s.duration}</p>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)]">Houdbaarheid</p>
+                  <p class="serif text-lg text-[color:var(--color-ink)] mt-1">{s.lifespan}</p>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)]">Vanaf</p>
+                  <p class="serif text-lg text-[color:var(--color-honey-deep)] mt-1">{s.from}</p>
+                </div>
+              </div>
+
+              <a href="/contact#consult" class="btn btn-primary mt-10">
+                Plan consult voor {s.name}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

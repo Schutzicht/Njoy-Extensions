@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingCTA from '../components/FloatingCTA.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  bare?: boolean;
+}
+const {
+  title,
+  description = 'Njoy Extensions, premium hairextensions, hair toppers en kleurbehandelingen. Met liefde geplaatst door specialisten.',
+  bare,
+} = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" />
+    <title>{title} · Njoy Extensions</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#FAF6EF" />
+    <script is:inline>
+      function initReveal() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.querySelectorAll('[data-reveal]').forEach(el => el.dataset.revealed = 'true');
+          return;
+        }
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.dataset.revealed = 'true';
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        document.querySelectorAll('[data-reveal]:not([data-revealed])').forEach(el => obs.observe(el));
+      }
+      if (document.readyState !== 'loading') initReveal();
+      else document.addEventListener('DOMContentLoaded', initReveal);
+    </script>
+  </head>
+  <body>
+    {!bare && <Header currentPath={path} />}
+    <main>
+      <slot />
+    </main>
+    {!bare && (
+      <>
+        <Footer />
+        <FloatingCTA />
+      </>
+    )}
+  </body>
+</html>

@@ -1,0 +1,47 @@
+---
+import Icon from '../components/Icon.astro';
+import { testimonials } from '../data/site';
+---
+<section class="bg-bone">
+  <div class="container-x py-24 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto mb-14" data-reveal>
+      <span class="eyebrow eyebrow-center">Klanten</span>
+      <h2 class="display-lg mt-5 text-balance">
+        Verhalen van<br/>
+        <span class="serif-italic">echte vrouwen.</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+      {testimonials.map((t, i) => (
+        <figure class="card flex flex-col gap-5 bg-cream" data-reveal data-reveal-delay={(i + 1) * 100}>
+          <div class="flex items-center gap-1.5">
+            {[1,2,3,4,5].map(() => (
+              <Icon name="star" size={14} strokeWidth={0} class="fill-[color:var(--color-honey-deep)] text-[color:var(--color-honey-deep)]" />
+            ))}
+          </div>
+          <blockquote class="serif text-xl sm:text-[1.375rem] leading-snug text-[color:var(--color-ink)] flex-1">
+            <span class="serif-italic text-[color:var(--color-honey-deep)] text-3xl leading-none mr-1">&ldquo;</span>{t.quote}<span class="serif-italic text-[color:var(--color-honey-deep)] text-3xl leading-none ml-0.5">&rdquo;</span>
+          </blockquote>
+          <figcaption class="pt-5 border-t border-[color:var(--color-line)]">
+            <p class="font-medium text-[color:var(--color-ink)]">{t.name}</p>
+            <p class="text-[13px] text-[color:var(--color-ink-mute)] mt-0.5">{t.treatment} · {t.location}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-12 flex justify-center" data-reveal>
+      <div class="inline-flex items-center gap-3 px-5 py-3 bg-cream rounded-full">
+        <div class="flex items-center gap-1">
+          {[1,2,3,4,5].map(() => (
+            <Icon name="star" size={12} strokeWidth={0} class="fill-[color:var(--color-honey-deep)] text-[color:var(--color-honey-deep)]" />
+          ))}
+        </div>
+        <span class="text-sm text-[color:var(--color-ink-soft)]">
+          <span class="font-medium text-[color:var(--color-ink)]">4,9</span> gemiddeld op Google &amp; Treatwell · 280+ reviews
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

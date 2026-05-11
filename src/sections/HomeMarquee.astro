@@ -1,0 +1,27 @@
+---
+const words = [
+  'Tape extensions',
+  'Micro Ring',
+  'Inweave',
+  'Hair Toppers',
+  'Balayage',
+  'Bridal styling',
+  'Color correction',
+  'Volume',
+  'Lengte',
+  'Bruids haar',
+];
+const ornament = '✦';
+---
+<section class="bg-ink py-6 sm:py-8">
+  <div class="marquee">
+    <div class="marquee-track">
+      {[...words, ...words, ...words].map((w) => (
+        <span class="flex items-center gap-8 sm:gap-12 serif-italic text-2xl sm:text-4xl text-[color:var(--color-honey-soft)] whitespace-nowrap">
+          {w}
+          <span aria-hidden="true" class="text-[color:var(--color-honey)] text-base sm:text-lg not-italic">{ornament}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

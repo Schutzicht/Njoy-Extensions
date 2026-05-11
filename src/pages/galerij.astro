@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { gallery } from '../data/site';
+
+// 2-col mobile / 12-col desktop voor schone uitlijning op alle viewports
+const spans = [
+  'col-span-2 sm:col-span-8 aspect-[4/3]',
+  'col-span-1 sm:col-span-4 aspect-[3/4]',
+  'col-span-1 sm:col-span-4 aspect-square',
+  'col-span-2 sm:col-span-5 aspect-[4/3]',
+  'col-span-1 sm:col-span-3 aspect-[3/4]',
+  'col-span-1 sm:col-span-4 aspect-square',
+  'col-span-1 sm:col-span-4 aspect-square',
+  'col-span-2 sm:col-span-8 aspect-[16/10]',
+  'col-span-1 sm:col-span-3 aspect-square',
+  'col-span-1 sm:col-span-3 aspect-[3/4]',
+  'col-span-1 sm:col-span-3 aspect-[3/4]',
+  'col-span-2 sm:col-span-6 aspect-[16/10]',
+];
+---
+<Layout title="Galerij" description="Een selectie van transformaties uit onze salon. Elke set op maat ingekleurd en passend geknipt.">
+  <PageHero
+    eyebrow="Galerij"
+    title="Resultaten die"
+    titleItalic="voor zich spreken."
+    intro="Een selectie van transformaties uit de afgelopen maanden. Elke set is op maat ingekleurd en passend geknipt zodra de lokjes erin zaten, daar herken je een vakkundige plaatsing aan."
+  />
+
+  <section class="bg-bone pb-24">
+    <div class="container-x">
+      <div class="grid grid-cols-2 sm:grid-cols-12 gap-3 sm:gap-4">
+        {gallery.map((g, i) => (
+          <figure class={`relative img-frame img-zoom overflow-hidden ${spans[i % spans.length]}`} data-reveal data-reveal-delay={Math.min((i % 4) * 100, 300)}>
+            <img src={g.src} alt={g.alt} loading="lazy" class="w-full h-full object-cover" />
+            <figcaption class="absolute left-4 bottom-4 badge backdrop-blur-sm bg-white/85">{g.tag}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="mt-16 text-center" data-reveal>
+        <span class="eyebrow eyebrow-center">Ook hier worden onze klanten geknipt</span>
+        <h2 class="display-md mt-4 text-balance max-w-2xl mx-auto">
+          Wilt u <span class="serif-italic text-[color:var(--color-honey-deep)]">uw eigen resultaat</span> aan deze rij toevoegen?
+        </h2>
+        <a href="/contact#consult" class="btn btn-primary btn-lg mt-8">
+          Boek een gratis consult
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

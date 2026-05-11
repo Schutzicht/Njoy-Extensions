@@ -1,0 +1,83 @@
+---
+import Icon from '../components/Icon.astro';
+---
+<section class="relative overflow-hidden bg-mesh-warm">
+  <div class="container-x pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-32">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <div class="lg:col-span-6 relative z-10">
+        <span class="eyebrow" data-reveal>Sinds 2012 · Amsterdam</span>
+
+        <h1 class="display-xl mt-6 text-balance" data-reveal data-reveal-delay="100">
+          Haar dat <span class="serif-italic text-gradient-honey">aanvoelt</span><br/>
+          als van uzelf.
+        </h1>
+
+        <p class="mt-7 text-lg leading-relaxed text-[color:var(--color-ink-soft)] max-w-[42ch] text-pretty" data-reveal data-reveal-delay="200">
+          Premium hairextensions, hair toppers en kleurbehandelingen, geplaatst door specialisten met dertien jaar vakmanschap. Elke lok ethisch ingekocht, elke kleur op uw huidtint afgestemd.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal data-reveal-delay="300">
+          <a href="/contact#consult" class="btn btn-primary btn-lg">
+            Gratis consult boeken
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/behandelingen" class="btn btn-ghost btn-lg">
+            Onze technieken
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+
+        <div class="mt-12 flex items-center gap-8" data-reveal data-reveal-delay="400">
+          <div class="flex items-center gap-1.5">
+            {[1,2,3,4,5].map(() => (
+              <Icon name="star" size={15} strokeWidth={0} class="fill-[color:var(--color-honey-deep)] text-[color:var(--color-honey-deep)]" />
+            ))}
+            <span class="ml-2 text-sm text-[color:var(--color-ink-soft)]"><span class="font-medium text-[color:var(--color-ink)]">4,9</span> · 280+ reviews</span>
+          </div>
+          <div class="hidden sm:block w-px h-8 bg-[color:var(--color-line)]"></div>
+          <div class="hidden sm:flex items-center gap-2 text-sm text-[color:var(--color-ink-soft)]">
+            <Icon name="shield" size={16} class="text-[color:var(--color-honey-deep)]" />
+            <span>Garantie op plaatsing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 relative mt-10 lg:mt-0">
+        <div class="relative grid grid-cols-12 gap-3 sm:gap-4">
+          <div class="col-span-8 col-start-1 row-start-1 aspect-[3/4] img-frame relative overflow-hidden" data-reveal>
+            <img
+              src="/img/portrait-beach-waves.webp"
+              alt="Vrouw met lange honingblonde balayage waves"
+              class="w-full h-full object-cover"
+              loading="eager"
+            />
+          </div>
+          <div class="col-span-5 col-start-8 row-start-1 self-end aspect-[3/4] img-frame relative overflow-hidden translate-y-12" data-reveal data-reveal-delay="200">
+            <img
+              src="/img/blond-curls-back.webp"
+              alt="Lange blonde extensies met zachte krullen"
+              class="w-full h-full object-cover"
+              loading="eager"
+            />
+          </div>
+
+          <!-- Floating card -->
+          <div class="absolute left-3 sm:-left-6 bottom-3 sm:bottom-12 bg-white/95 backdrop-blur-md border border-[color:var(--color-line)] py-4 px-5 max-w-[240px] shadow-[0_24px_48px_-20px_rgba(42,31,24,0.25)]" data-reveal data-reveal-delay="400">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[color:var(--color-cream)] text-[color:var(--color-honey-deep)]">
+                <Icon name="sparkle" size={16} />
+              </span>
+              <div class="leading-tight">
+                <p class="serif text-base font-medium text-[color:var(--color-ink)]">Sinds 2012</p>
+                <p class="text-[12px] text-[color:var(--color-ink-mute)] mt-0.5">4.200+ klanten geholpen</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- decorative serif word -->
+  <span aria-hidden="true" class="hidden lg:block absolute -right-12 bottom-6 serif-italic text-[200px] leading-none text-[color:var(--color-honey)]/8 pointer-events-none select-none">extensions</span>
+</section>
