@@ -38,14 +38,14 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   body {
     min-height: 100vh;
     background: var(--color-bone);
     line-height: 1.6;
     font-size: 0.9375rem;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   h1, h2, h3, h4, h5 {
     font-family: var(--font-display);
@@ -295,8 +295,10 @@
 
   /* === FLOATING PILL HEADER === */
   .smart-header {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 40;
   }
   .smart-header > .header-bar {
